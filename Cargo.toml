@@ -1,0 +1,26 @@
+[package]
+name = "tether"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+repository = "https://github.com/dennisloi/tether"
+description = "Serial ports and USB debug cables of another machine, over ssh: relay a serial port to a local pty, run a program next to the cable"
+readme = "README.md"
+keywords = ["serial", "ssh", "jtag", "remote", "pty"]
+categories = ["command-line-utilities", "hardware-support"]
+
+[lib]
+name = "tether"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tether"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
